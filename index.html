@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sandeep Choudhary | Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Portfolio of Sandeep Choudhary, B.Tech AI & Data Science student and aspiring developer."
+  />
+
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #070b19;
+      --accent: #4f46e5;
+      --accent-soft: rgba(79, 70, 229, 0.2);
+      --text: #e5e7eb;
+      --text-soft: #9ca3af;
+      --card-bg: rgba(15, 23, 42, 0.85);
+      --border-soft: rgba(148, 163, 184, 0.3);
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.9);
+      --radius-xl: 22px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1e3a8a 0, #020617 40%, #000000 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .noise-overlay {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      opacity: 0.08;
+      background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+      mix-blend-mode: soft-light;
+      z-index: 0;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(
+        to bottom,
+        rgba(15, 23, 42, 0.95),
+        rgba(15, 23, 42, 0.2),
+        transparent
+      );
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .nav {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #a855f7, #4f46e5, #0ea5e9);
+      box-shadow: 0 0 20px rgba(79, 70, 229, 0.8);
+    }
+
+    .logo-text {
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      color: #e5e7eb;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 18px;
+      font-size: 0.85rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-soft);
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    nav a:hover {
+      color: #f9fafb;
+      border-color: rgba(148, 163, 184, 0.4);
+      background: radial-gradient(circle at top, rgba(79, 70, 229, 0.22), transparent);
+    }
+
+    .theme-toggle {
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.7);
+      padding: 6px 11px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      color: var(--text-soft);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .theme-toggle span {
+      font-size: 1rem;
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 18px 60px;
+      position: relative;
+      z-index: 1;
+    }
+
+    section {
+      margin-top: 60px;
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #9ca3af;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: 1.9rem;
+      font-weight: 650;
+      margin-bottom: 18px;
+    }
+
+    /* HERO */
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.2fr);
+      gap: 24px;
+      align-items: center;
+      margin-top: 32px;
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-left {
+      padding-right: 10px;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      margin-bottom: 12px;
+    }
+
+    .tag-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.25);
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 5vw, 2.8rem);
+      line-height: 1.05;
+      margin-bottom: 14px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(to right, #38bdf8, #a855f7, #f97316);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 0.95rem;
+      color: var(--text-soft);
+      max-width: 470px;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.85);
+      color: #e5e7eb;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #4f46e5, #a855f7);
+      box-shadow: 0 10px 25px rgba(79, 70, 229, 0.55);
+      color: #f9fafb;
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      border: 1px solid rgba(148, 163, 184, 0.65);
+      background: rgba(15, 23, 42, 0.85);
+      color: #e5e7eb;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .hero-right {
+      position: relative;
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top left, rgba(79, 70, 229, 0.4), transparent),
+        radial-gradient(circle at bottom right, rgba(56, 189, 248, 0.3), transparent),
+        var(--card-bg);
+      border-radius: 28px;
+      padding: 18px 18px 18px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .hero-avatar {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 22px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: radial-gradient(circle at top, #111827, #020617);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      text-align: center;
+      padding: 12px;
+    }
+
+    .hero-avatar span {
+      font-size: 0.9rem;
+      color: #e5e7eb;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.78rem;
+    }
+
+    .meta-card {
+      border-radius: 16px;
+      padding: 8px 10px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .meta-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #9ca3af;
+      margin-bottom: 4px;
+    }
+
+    .meta-value {
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    /* Layout Sections */
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      border-radius: var(--radius-xl);
+      padding: 16px 18px 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 550;
+    }
+
+    .card-sub {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+
+    .pill {
+      font-size: 0.72rem;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: #e5e7eb;
+    }
+
+    /* About */
+
+    .about-text {
+      font-size: 0.92rem;
+      color: var(--text-soft);
+      line-height: 1.8;
+      margin-bottom: 12px;
+    }
+
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    /* Skills */
+
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .skill-chip {
+      font-size: 0.78rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+    }
+
+    .skill-group-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #9ca3af;
+      margin-top: 6px;
+      margin-bottom: 4px;
+    }
+
+    /* Projects */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 6px;
+    }
+
+    .project-card {
+      border-radius: var(--radius-xl);
+      padding: 14px 14px 12px;
+      border: 1px solid var(--border-soft);
+      background: linear-gradient(
+          135deg,
+          rgba(79, 70, 229, 0.26),
+          rgba(15, 23, 42, 0.96)
+        );
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-name {
+      font-size: 0.98rem;
+      font-weight: 550;
+      margin-bottom: 3px;
+    }
+
+    .project-tagline {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+    }
+
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.72rem;
+      margin-bottom: 7px;
+    }
+
+    .badge-soft {
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .project-list {
+      font-size: 0.8rem;
+      color: #d1d5db;
+      margin-left: 16px;
+      margin-bottom: 8px;
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+      font-size: 0.78rem;
+    }
+
+    .link-btn {
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: rgba(15, 23, 42, 0.9);
+      text-decoration: none;
+      color: #e5e7eb;
+    }
+
+    /* Timeline */
+
+    .timeline {
+      font-size: 0.82rem;
+      display: grid;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .timeline-item {
+      padding: 8px 9px;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    .timeline-title {
+      font-weight: 520;
+      margin-bottom: 2px;
+    }
+
+    .timeline-meta {
+      font-size: 0.72rem;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+    }
+
+    /* Contact */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .contact-list {
+      font-size: 0.85rem;
+      display: grid;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .contact-row span {
+      font-size: 0.9rem;
+      color: #e5e7eb;
+    }
+
+    .contact-row a {
+      color: #38bdf8;
+      text-decoration: none;
+      font-size: 0.85rem;
+    }
+
+    .contact-row a:hover {
+      text-decoration: underline;
+    }
+
+    form {
+      display: grid;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 0.82rem;
+    }
+
+    label {
+      color: var(--text-soft);
+      font-size: 0.78rem;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: rgba(15, 23, 42, 0.92);
+      padding: 8px 10px;
+      color: #e5e7eb;
+      outline: none;
+      font-size: 0.82rem;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 1px rgba(79, 70, 229, 0.6);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .submit-btn {
+      margin-top: 4px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+      color: #f9fafb;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    footer {
+      max-width: 1080px;
+      margin: 0 auto 20px;
+      padding: 0 18px;
+      font-size: 0.75rem;
+      color: #6b7280;
+      text-align: center;
+    }
+
+    /* Light mode */
+
+    body.light {
+      --bg: #f9fafb;
+      --bg-alt: #f3f4f6;
+      --text: #0f172a;
+      --text-soft: #4b5563;
+      --card-bg: rgba(255, 255, 255, 0.93);
+      --border-soft: rgba(148, 163, 184, 0.5);
+      --shadow-soft: 0 12px 35px rgba(15, 23, 42, 0.1);
+      background: radial-gradient(circle at top, #dbeafe 0, #f9fafb 55%, #e5e7eb 100%);
+    }
+
+    body.light header {
+      background: linear-gradient(
+        to bottom,
+        rgba(249, 250, 251, 0.96),
+        rgba(249, 250, 251, 0.5),
+        transparent
+      );
+    }
+
+    body.light nav a:hover {
+      background: rgba(226, 232, 240, 0.75);
+      border-color: rgba(148, 163, 184, 0.7);
+    }
+
+    body.light .hero-card {
+      background: radial-gradient(circle at top left, rgba(79, 70, 229, 0.14), transparent),
+        radial-gradient(circle at bottom right, rgba(59, 130, 246, 0.14), transparent),
+        var(--card-bg);
+    }
+
+    body.light .hero-avatar {
+      background: radial-gradient(circle at top, #e5e7eb, #f9fafb);
+    }
+
+    body.light .tag-pill,
+    body.light .badge,
+    body.light .meta-card,
+    body.light .skill-chip,
+    body.light .badge-soft,
+    body.light .timeline-item,
+    body.light .link-btn,
+    body.light input,
+    body.light textarea,
+    body.light .btn-secondary {
+      background: rgba(248, 250, 252, 0.96);
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .hero-actions {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="noise-overlay"></div>
+
+  <header>
+    <div class="nav">
+      <div class="logo">
+        <div class="logo-mark"></div>
+        <div class="logo-text">SANDEEP CHOUDHARY</div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#certs">Certifications</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" id="themeToggle" type="button">
+        <span>🌙</span> Toggle
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero-left">
+        <div class="tag-pill">
+          <div class="tag-dot"></div>
+          <span>AI & Data Science • Student Portfolio</span>
+        </div>
+        <h1 class="hero-title">
+          Hi, I'm <span>Sandeep Choudhary</span> — I build things that solve real problems.
+        </h1>
+        <p class="hero-sub">
+          B.Tech student in Artificial Intelligence & Data Science at Arya College of Engineering & IT, Jaipur.
+          I love turning ideas into practical projects – from local service platforms to AI-powered tools.
+        </p>
+
+        <div class="hero-badges">
+          <div class="badge">B.Tech • 5th Semester</div>
+          <div class="badge">Problem Solving in C (NPTEL)</div>
+          <div class="badge">Hackathon & Project Focused</div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn-primary">
+            View Projects
+            <span>↗</span>
+          </a>
+          <a href="#" class="btn-secondary">
+            Download Resume (PDF)
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-card">
+          <div class="hero-grid">
+            <div class="hero-avatar">
+              <div>
+                <span>Future-ready developer.</span><br />
+                Focused on <strong>clean code</strong>, <strong>real-world use cases</strong>, and
+                <strong>user experience</strong>.<br /><br />
+                This portfolio is designed as a <strong>resume project</strong> to showcase my journey.
+              </div>
+            </div>
+            <div class="hero-meta">
+              <div class="meta-card">
+                <div class="meta-title">Current Degree</div>
+                <div class="meta-value">
+                  B.Tech – Artificial Intelligence & Data Science
+                </div>
+                <div class="card-sub">Arya College of Engineering & IT, Jaipur</div>
+              </div>
+              <div class="meta-card">
+                <div class="meta-title">CGPA</div>
+                <div class="meta-value">8.12</div>
+                <div class="card-sub">Consistent & improving</div>
+              </div>
+              <div class="meta-card">
+                <div class="meta-title">Looking For</div>
+                <div class="meta-value">Internships • Project Collaborations</div>
+                <div class="card-sub">Open to backend, frontend, AI & product ideas</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT & SKILLS -->
+    <section id="about">
+      <div class="grid-2">
+        <!-- About -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="section-label">About</div>
+              <div class="card-title">Who I am</div>
+            </div>
+            <span class="pill">Jaipur, Rajasthan 🇮🇳</span>
+          </div>
+          <p class="about-text">
+            I'm a curious and self-driven B.Tech student who believes in learning by building.  
+            My interests lie in problem solving, backend logic, and using AI in simple but impactful ways.
+          </p>
+          <p class="about-text">
+            I enjoy creating platforms that <strong>people around me can actually use</strong> – whether it's
+            for local services, mentorship, safety, or better communication between students.
+          </p>
+          <div class="about-tags">
+            <span class="skill-chip">Clean & simple UX</span>
+            <span class="skill-chip">Real-world use cases</span>
+            <span class="skill-chip">Team player</span>
+            <span class="skill-chip">Fast learner</span>
+          </div>
+        </div>
+
+        <!-- Skills -->
+        <div class="card" id="skills">
+          <div class="card-header">
+            <div>
+              <div class="section-label">Skills</div>
+              <div class="card-title">What I work with</div>
+            </div>
+            <span class="pill">Growing every week</span>
+          </div>
+
+          <div class="skill-group">
+            <div class="skill-group-title">Languages</div>
+            <div class="skills-wrap">
+              <span class="skill-chip">C</span>
+              <span class="skill-chip">C++ (Basics)</span>
+              <span class="skill-chip">Python (Basics)</span>
+              <span class="skill-chip">JavaScript</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <div class="skill-group-title">Web & Tools</div>
+            <div class="skills-wrap">
+              <span class="skill-chip">HTML5</span>
+              <span class="skill-chip">CSS3</span>
+              <span class="skill-chip">React (Basics)</span>
+              <span class="skill-chip">Firebase Auth & Firestore</span>
+              <span class="skill-chip">Git & GitHub</span>
+              <span class="skill-chip">VS Code</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <div class="skill-group-title">Concepts & Interests</div>
+            <div class="skills-wrap">
+              <span class="skill-chip">DSA (Arrays, 2D Arrays, etc.)</span>
+              <span class="skill-chip">Problem Solving</span>
+              <span class="skill-chip">Basic Cyber Security (CEH prep)</span>
+              <span class="skill-chip">AI Tools & Prompting</span>
+              <span class="skill-chip">Project Architecture (Basic)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="section-label">Projects</div>
+      <h2 class="section-title">Things I've been building</h2>
+
+      <div class="projects-grid">
+        <!-- FixSetGo -->
+        <div class="project-card">
+          <div class="project-name">FixSetGo – Local Service Platform</div>
+          <div class="project-tagline">
+            Connects users with local plumbers, electricians, and carpenters in a simple way.
+          </div>
+          <div class="project-meta">
+            <span class="badge-soft">React</span>
+            <span class="badge-soft">Node.js + Express</span>
+            <span class="badge-soft">Firebase</span>
+            <span class="badge-soft">Google Maps API</span>
+          </div>
+          <ul class="project-list">
+            <li>Book nearby workers with real-time tracking in Jaipur.</li>
+            <li>Simple UI for both customers and workers with vernacular focus.</li>
+            <li>Designed for hackathons and real-world local use.</li>
+          </ul>
+          <div class="project-links">
+            <a href="#" class="link-btn">GitHub Repo (soon)</a>
+            <a href="#" class="link-btn">Live Demo (if hosted)</a>
+          </div>
+        </div>
+
+        <!-- Photography Competition Platform -->
+        <div class="project-card">
+          <div class="project-name">PhotoVerse – Photography Competition Platform</div>
+          <div class="project-tagline">
+            A platform for hosting photo contests with live voting & smart features.
+          </div>
+          <div class="project-meta">
+            <span class="badge-soft">Full Stack Concept</span>
+            <span class="badge-soft">Competition Logic</span>
+            <span class="badge-soft">User System</span>
+          </div>
+          <ul class="project-list">
+            <li>Students upload photos, participate in contests, and get live votes.</li>
+            <li>Category tagging (Nature, Portrait, Street, etc.) using AI ideas.</li>
+            <li>Reward system with badges, dark mode, and feedback options.</li>
+          </ul>
+          <div class="project-links">
+            <a href="#" class="link-btn">Design / PPT</a>
+          </div>
+        </div>
+
+        <!-- MentorConnect -->
+        <div class="project-card">
+          <div class="project-name">MentorConnect – Junior–Senior Platform</div>
+          <div class="project-tagline">
+            Makes it easier for juniors to ask doubts and get mentorship from seniors.
+          </div>
+          <div class="project-meta">
+            <span class="badge-soft">Web App Idea</span>
+            <span class="badge-soft">Student Mentorship</span>
+          </div>
+          <ul class="project-list">
+            <li>Connects students based on branch, year, and interest areas.</li>
+            <li>Safe space for introverts to ask questions without hesitation.</li>
+            <li>Can be extended with AI suggestions and automated FAQs.</li>
+          </ul>
+          <div class="project-links">
+            <a href="#" class="link-btn">Concept Document</a>
+          </div>
+        </div>
+
+        <!-- Fake News Detection -->
+        <div class="project-card">
+          <div class="project-name">TrueLens – Fake News Detection</div>
+          <div class="project-tagline">
+            A platform to verify news and show whether it's likely real or fake.
+          </div>
+          <div class="project-meta">
+            <span class="badge-soft">ML Concept</span>
+            <span class="badge-soft">NLP (Idea Level)</span>
+          </div>
+          <ul class="project-list">
+            <li>Users search any news and get analysed, verified sources.</li>
+            <li>Focus on explanation instead of just "fake / real" labels.</li>
+            <li>Designed to be more transparent than basic fact-check tools.</li>
+          </ul>
+          <div class="project-links">
+            <a href="#" class="link-btn">Project Notes</a>
+          </div>
+        </div>
+
+        <!-- Fraud Payment Detection -->
+        <div class="project-card">
+          <div class="project-name">SafePayGuard – Fraud Payment Detection</div>
+          <div class="project-tagline">
+            Concept to detect suspicious transactions and alert users in real-time.
+          </div>
+          <div class="project-meta">
+            <span class="badge-soft">FinTech Concept</span>
+            <span class="badge-soft">Security Focused</span>
+          </div>
+          <ul class="project-list">
+            <li>Connects with payment apps and watches for risky patterns.</li>
+            <li>Notifies users before they fall into scam transactions.</li>
+            <li>Inspired by spam call detection idea.</li>
+          </ul>
+          <div class="project-links">
+            <a href="#" class="link-btn">Idea Deck</a>
+          </div>
+        </div>
+
+        <!-- Car Defect Detection -->
+        <div class="project-card">
+          <div class="project-name">AutoGuard – Car Defect Detection</div>
+          <div class="project-tagline">
+            Idea to detect critical vehicle part issues before accidents happen.
+          </div>
+          <div class="project-meta">
+            <span class="badge-soft">IoT Concept</span>
+            <span class="badge-soft">Safety</span>
+          </div>
+          <ul class="project-list">
+            <li>Monitors key components like brakes to predict failures.</li>
+            <li>Alerts drivers early to reduce accident chances.</li>
+            <li>Combines sensors + AI-powered risk estimation (future scope).</li>
+          </ul>
+          <div class="project-links">
+            <a href="#" class="link-btn">Concept Overview</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS & EXPERIENCE -->
+    <section id="certs">
+      <div class="grid-2">
+        <!-- Certs -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="section-label">Certifications</div>
+              <div class="card-title">What I've completed</div>
+            </div>
+          </div>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-title">NPTEL – Problem Solving Through Programming in C</div>
+              <div class="timeline-meta">Programming • Logic Building</div>
+              <div class="card-sub">
+                Strengthened my foundation in C, focusing on problem-solving patterns, loops, arrays and structured logic.
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-title">SkillUp – AI Tools Course (GeeksforGeeks)</div>
+              <div class="timeline-meta">AI Tools • Prompt Engineering</div>
+              <div class="card-sub">
+                Learnt AI for code generation, voice, image/video, and research – and how to practically use these tools in projects.
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-title">CEH (Certified Ethical Hacker) – Preparation</div>
+              <div class="timeline-meta">Security • Ethical Hacking (Ongoing)</div>
+              <div class="card-sub">
+                Exploring security concepts and attack vectors to think like an ethical hacker and build safer systems.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Experience / Activities -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="section-label">Experience & Activities</div>
+              <div class="card-title">Beyond classroom</div>
+            </div>
+          </div>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-title">College Hackathon Participation</div>
+              <div class="timeline-meta">Team of 5 • Project FixSetGo</div>
+              <div class="card-sub">
+                Worked with a team to design FixSetGo for local home services – handled idea, features, and basic architecture.
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-title">Project-driven Learning</div>
+              <div class="timeline-meta">Self Initiated</div>
+              <div class="card-sub">
+                Regularly work on project ideas like fraud detection, mentorship platforms, and safety apps as a way to learn.
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-title">Sports & Team Spirit</div>
+              <div class="timeline-meta">Kabaddi – Arya Cup</div>
+              <div class="card-sub">
+                Participation in sports helps me stay disciplined, handle pressure and work better with teams.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-label">Contact</div>
+      <h2 class="section-title">Let's build something together</h2>
+
+      <div class="contact-grid">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Reach me</div>
+          </div>
+          <div class="contact-list">
+            <div class="contact-row">
+              <span>Email: </span>
+              <a href="mailto:sandeep977244@gmail.com">sandeep977244@gmail.com</a>
+            </div>
+            <div class="contact-row">
+              <span>LinkedIn: </span>
+              <a href="#" target="_blank">linkedin.com/in/sandeepchoudhary97</a>
+            </div>
+            <div class="contact-row">
+              <span>GitHub: </span>
+              <a href="#" target="_blank">github.com/sandeepd6c3</a>
+            </div>
+            <div class="contact-row">
+              <span>Location: </span>
+              <span>Jaipur, Rajasthan • Open to remote</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Quick message</div>
+            <span class="card-sub">Demo form (front-end only)</span>
+          </div>
+          <form onsubmit="event.preventDefault(); alert('Thanks for reaching out! (Demo only)');">
+            <div>
+              <label for="name">Name</label>
+              <input id="name" type="text" placeholder="Your name" required />
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" type="email" placeholder="you@example.com" required />
+            </div>
+            <div>
+              <label for="msg">Message</label>
+              <textarea id="msg" placeholder="Tell me about your project or opportunity..." required></textarea>
+            </div>
+            <button class="submit-btn" type="submit">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Sandeep Choudhary. Built as a resume portfolio project.
+  </footer>
+
+  <script>
+    // Year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Theme toggle with localStorage
+    const toggleBtn = document.getElementById("themeToggle");
+    const prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+    const storedTheme = localStorage.getItem("theme");
+
+    if (storedTheme === "light" || (!storedTheme && prefersLight)) {
+      document.body.classList.add("light");
+      toggleBtn.innerHTML = "<span>☀️</span> Toggle";
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("light");
+      const isLight = document.body.classList.contains("light");
+      toggleBtn.innerHTML = isLight ? "<span>☀️</span> Toggle" : "<span>🌙</span> Toggle";
+      localStorage.setItem("theme", isLight ? "light" : "dark");
+    });
+  </script>
+</body>
+</html>
